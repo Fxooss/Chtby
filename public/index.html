@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Ell - ChtBot</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="boot" role="status" aria-label="Memuat Ell - ChtBot">
+  <div class="boot-mark"></div>
+  <div class="boot-name" aria-hidden="true"></div>
+  <div class="boot-bar"><i></i></div>
+  <p class="boot-note">Menyalakan Ell</p>
+</div>
+
+<div class="app">
+  <aside id="side" aria-label="Riwayat obrolan">
+    <div class="brand"><span class="mark sm"></span><strong>Ell - ChtBot</strong>
+      <button class="icon only-mobile" data-act="side" aria-label="Tutup menu" data-icon="x"></button></div>
+    <button class="new" data-act="new"><span data-icon="plus"></span>Obrolan baru</button>
+    <label class="search"><span data-icon="search"></span><input id="q" type="search" placeholder="Cari obrolan" autocomplete="off"></label>
+    <nav id="list"></nav>
+    <button class="row" data-act="settings"><span data-icon="gear"></span>Pengaturan</button>
+  </aside>
+  <div id="scrim" data-act="side"></div>
+
+  <main>
+    <header>
+      <button class="icon only-mobile" data-act="side" aria-label="Buka menu" data-icon="menu"></button>
+      <div class="picker">
+        <button id="modelBtn" aria-haspopup="listbox" aria-expanded="false"><i class="dot"></i><span id="modelName">Memuat</span><span data-icon="down"></span></button>
+        <ul id="modelMenu" role="listbox" hidden></ul>
+      </div>
+      <span class="grow"></span>
+      <button class="icon" data-act="export" aria-label="Unduh obrolan" title="Unduh obrolan" data-icon="download"></button>
+      <button class="icon" id="soundBtn" data-act="sound" aria-label="Efek suara"></button>
+      <button class="icon" id="themeBtn" data-act="theme" aria-label="Ganti mode terang atau gelap"></button>
+    </header>
+
+    <section id="scroll">
+      <div class="col">
+        <div id="empty">
+          <button class="mark hero" data-act="poke" aria-label="Sapa Ell"></button>
+          <h1 id="hello">Halo</h1>
+          <p>Mau ngerjain apa? Ketik di bawah, atau mulai dari sini.</p>
+          <ul id="starters"></ul>
+        </div>
+        <div id="msgs" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <button id="down" data-act="down" aria-label="Ke pesan terbaru" data-icon="down" hidden></button>
+
+    <footer>
+      <form id="form" class="dock">
+        <div id="chips"></div>
+        <textarea id="input" rows="1" placeholder="Tulis pesan untuk Ell" aria-label="Pesan"></textarea>
+        <div class="tools">
+          <button type="button" class="icon" data-act="attach" aria-label="Lampirkan file teks atau kode" title="Lampirkan file teks atau kode" data-icon="clip"></button>
+          <button type="button" class="icon" id="micBtn" data-act="mic" aria-label="Bicara" title="Bicara" data-icon="mic"></button>
+          <span class="grow"></span>
+          <span id="count"></span>
+          <button type="submit" id="send" aria-label="Kirim"></button>
+        </div>
+        <input type="file" id="file" hidden multiple accept=".txt,.md,.json,.csv,.js,.ts,.jsx,.tsx,.html,.css,.py,.java,.kt,.c,.cpp,.h,.cs,.php,.rb,.go,.rs,.xml,.yml,.yaml,.sql,.sh,.log,.ini,text/*">
+      </form>
+      <p class="note">Ell bisa salah. Cek lagi hal yang penting.</p>
+    </footer>
+  </main>
+</div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <div class="d-head"><h2>Pengaturan</h2><button class="icon" value="x" aria-label="Tutup" data-icon="x"></button></div>
+    <label>Nama panggilan kamu<input id="sName" autocomplete="off" placeholder="Contoh: ELZZ"></label>
+    <label>Cara Ell menjawab<textarea id="sSys" rows="4"></textarea></label>
+    <label>API key Enrai sendiri<input id="sKey" type="password" autocomplete="off" placeholder="Kosongkan untuk pakai key server">
+      <small>Disimpan hanya di browser ini.</small></label>
+    <label class="range">Volume efek suara<input id="sVol" type="range" min="0" max="100"></label>
+    <div class="d-foot"><button type="button" class="danger" data-act="wipe">Hapus semua obrolan</button><button class="primary" value="save">Simpan</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+                                </html>
+                                
